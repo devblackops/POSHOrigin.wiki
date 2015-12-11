@@ -1,5 +1,5 @@
-# Concepts
-----------
+Concepts
+--------
 
-# Command Reference
--------------------
+Command Reference
+-----------------
