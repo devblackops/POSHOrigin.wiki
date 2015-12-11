@@ -8,5 +8,5 @@ Concepts
 
 Command Reference
 -----------------
-* [[Get-POSHOriginConfiguration]]
-* [[Invoke-POSHOriginConfiguration]]
+* [[Get-POSHOriginConfiguration (alias: gpoc)|Get-POSHOriginConfiguration]]
+* [[Invoke-POSHOriginConfiguration (alias: ipo)|Invoke-POSHOriginConfiguration]]
