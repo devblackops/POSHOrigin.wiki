@@ -8,5 +8,5 @@ Concepts
 
 Command Reference
 -----------------
-Get-POSHOriginConfiguration
-Invoke-POSHOriginConfiguration
+* [[Get-POSHOriginConfiguration]]
+* [[Invoke-POSHOriginConfiguration]]
