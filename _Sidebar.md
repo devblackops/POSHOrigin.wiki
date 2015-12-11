@@ -11,6 +11,11 @@ Concepts
 
 Resource Types
 --------------
+* ADDNS:A
+* ADDNS:CNAME
+* vSphere:VM
+* NetScaler:LBServer
+* NetScaler:LBVirtualServer
 
 Resolvers
 ---------
