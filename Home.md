@@ -1,6 +1,6 @@
 Concepts
 --------
-* [[What is POSHOrigin?|]]
+* [[What is POSHOrigin?|POSHOrigin]]
 
 Command Reference
 -----------------
