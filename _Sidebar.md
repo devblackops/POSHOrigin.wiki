@@ -26,7 +26,8 @@ Resolvers
 
 Command Reference
 -----------------
+
 * [[Get-POSHOriginConfiguration]]
+* [[Get-POSHDefault]]
 * [[Invoke-POSHOriginConfiguration]]
 * [[Initialize-POSHOrigin]]
-* [[Invoke-POSHOriginConfiguration]]
