@@ -12,6 +12,12 @@ Concepts
 Resource Types
 --------------
 
+Resolvers
+---------
+* PasswordState
+* ProtectedData
+* PSCredential
+
 Command Reference
 -----------------
 * [[Get-POSHOriginConfiguration]]
