@@ -18,7 +18,7 @@ resource 'example:file' 'file1.txt' @{
 }
 ```
 
-The examples above are the equivalent of specified all options int he configuration file:
+The examples above are the equivalent of specifying all options in the configuration file:
 
 ```PowerShell
 resource 'example:file' 'file1.txt' @{
