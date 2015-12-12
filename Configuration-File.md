@@ -24,9 +24,7 @@ resource 'example:folder' 'folder01' @{
     ensure = 'present'
     path = 'c:\'
 }
-```
 
-```PowerShell
 resource 'example:folder' 'folder02' @{
     description = 'this is another example folder'
     ensure = 'present'
