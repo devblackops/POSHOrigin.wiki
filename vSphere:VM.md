@@ -7,6 +7,7 @@ Parameters
 | :--------------------|:------------|:---------|:-----------|
 | Name                 | string      | True     | Name of VM to create
 | Ensure               | string      | False    | Denotes if resource should exist or not exist.
+| Defaults             | string      | False    | Path to .psd1 file containing options for this resource. These options will be merged with the options specified directly in the resource.
 | vCenter              | string      | True     | FQDN of the vCenter to connect to
 | VMTemplate           | string      | True     | Name of VM template to deploy from
 | CustomizationSpec    | string      | True     | Name of customization specification to apply to VM
