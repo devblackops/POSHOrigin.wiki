@@ -1,6 +1,6 @@
 Provisions a VMware vSphere VM from a VM template and optionally runs provisioners on the VM after deployment.
 
-PARAMETERS
+Parameters
 ----------
 
 | Name                 | Type        | Required | Description
@@ -23,7 +23,7 @@ PARAMETERS
 | Secrets              | hashtable[] | True     | Array of PS credentials needed for deployment [[see Secrets](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#secrets)]
 
 ###Disks
-The disks parameter specifies an array of VM disk configurations for the VM resource. Parameters expected are below.
+The disks parameter specifies an array of VM disk configurations for the VM resource. Parameters expected are below. Each disk configuration will result in one hard disk being added to the VM.
 
 | Name        | Type    | Required | Description
 | :-----------|:--------|:---------|:-----------|
@@ -35,22 +35,139 @@ The disks parameter specifies an array of VM disk configurations for the VM reso
 | VolumeLabel | string  | True     | Volume label to give disk inside the guest OS. (**'NOS'**, **'Databases'**, etc)
 | BlockSize   | int     | False    | Allocation unit size in **bytes** to format volume inside guest OS. Default value is **4096**
 
+```PowerShell
+disks = @(
+    @{
+        name = 'Hard disk 1'
+        sizeGB = 50
+        type = 'flat'
+        format = 'Thick'
+        volumeName = 'C'
+        volumeLabel = 'NOS'
+        blockSize = 4096
+    }
+    @{
+        name = 'Hard disk 2'
+        sizeGB = 100
+        type = 'flat'
+        format = 'Thick'
+        volumeName = 'D'
+        volumeLabel = 'Databases'
+        blockSize = 65536
+    }
+)
+```
+
 ###Networks
+The networks parameter specifies an array of VM network configurations for the VM resource. Parameters expected are below. Each network configuration will result in one virtual NIC being added to the VM.
+
 | Name           | Type     | Required | Description
 | :--------------|:---------|:---------|:-----------|
 | PortGroup      | string   | True     | Name of the virtual hard disk. (Hard disk 1, Hard disk 2, etc)
 | IPAssignment   | string   | True     | IP assignment method. Valid values are **'Static'**, **'DHCP'**, and **'IPNextAvailable'**
+| Network        | string   | False    | InfoBlox network name to request an available IP from. **ONLY VALID WHEN 'IPAssignment' is set to 'IPAMNextAvailable'**
 | IPAddress      | string   | False    | IP address for NIC. **ONLY VALID WHEN 'IPAssignment' is set to 'Static'**
 | SubnetMask     | string   | False    | Subnet mask for NIC. **ONLY VALID WHEN 'IPAssignment' is set to 'Static'**
 | DefaultGateway | string   | False    | Default gateway for NIC. **ONLY VALID WHEN 'IPAssignment' is set to 'Static'**
 | DNSServers     | string[] | False     | Array of DNS servers to apply on NIC. **NOT VALID WHEN 'IPAssignment' is set to 'DHCP'**
 
+######Static IP assignment
+```PowerShell
+networks = @{
+    portGroup = 'VLAN_500'
+    ipAssignment = 'Static'
+    ipAddress = '192.168.100.100'
+    subnetMask = '255.255.255.0'
+    defaultGateway = '192.168.100.1'
+    dnsServers = @('192.168.50.50','192.168.50.60')
+}
+````
+
+######DHCP IP assignment
+```PowerShell
+networks = @{
+    portGroup = 'VLAN_500'
+    ipAssignment = 'DHCP'
+}
+````
+
+######Automatic IP from IPAM
+```PowerShell
+networks = @{
+    portGroup = 'VLAN_500'
+    network = '192.168.100.0/24'
+    ipAssignment = 'IPAMNextAvailable'
+    dnsServers = @('192.168.50.50','192.168.50.60')
+}
+````
+
 ###Provisioners
+
+Provisioners are tasks that execute on the VM after it has been deployed. These are meant to assist in bootstrapping the VM but are not meant to fully manage the configuration of the guest OS.
+
+**DomainJoin**
+
+Joins the VM to the specific Active Directory domain after provisioning.
+
+| Name   | Type   | Required | Description
+| :------|:-------|:---------|:-----------|
+| Domain | string | True     | The name of the Active Directory domain to join the computer to
+| OUPath | string | True     | The distinguished path to the OU to join the computer to
+
+```PowerShell
+Provisioners = @(
+    @{
+       name = 'DomainJoin'
+       options = @{
+           domain = 'mydomain.com'
+           oupath = 'ou=servers, dc=mydomain, dc=com'
+       }
+    }
+)
+```
+
+**Chef**
+
+Bootstraps the Chef client on the VM after provisioning. Also registers the Chef client with the specific organization and applies the specified run list, attributes, and environment.
+
+| Name         | Type        | Required | Description
+| :------------|:------------|:---------|:-----------|
+| NodeName     | string      | True     | Name to assign the node in Chef
+| Url          | string      | True     | URL for the Chef organization
+| Source       | string      | True     | URL to the Chef client MSI file to install
+| ValidatorKey | string      | True     | URL to the Chef validator .pem file that has rights to joins nodes to the organization
+| Cert         | string      | True     | URL to the certificate to add to Chef's 'trusted_certs' folder
+| RunList      | hashtable[] | False    | Set of recipes or roles to assign to the node
+| Environment  | string      | False    | Chef environment to assign the node to
+| Attributes   | hashtable   | False    | Hashtable of attributes to assign to the node
+
+```PowerShell
+Provisioners = @(
+    @{
+       name = 'Chef'
+       options = @{
+           nodeName = 'vm01.mydomain.com'
+           url = 'https://chefsvr.mydomain.com/organizations/myorg'
+           source = '<URL to Chef MSI file>'
+           validatorKey = '<URL to organization validator .pem file>'
+           cert = '<URL to issuing CA .crt file>'
+           runList = @(
+              @{ role = 'base::setup_base' }
+              @{ recipe = 'myapp::default' }
+           )
+           environment = 'prod'
+           attributes = @{
+              'myapp.prop1' = 42
+              'myapp.prop2' = 'something'
+           }
+       }
+    }
+)
+```
 
 
 ###Secrets
-
-EXAMPLE
+Full Example
 -------
 
 ###### vm_config.ps1
