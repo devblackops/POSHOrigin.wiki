@@ -20,6 +20,8 @@ resource 'example:file' 'file1.txt' @{
 
 The examples above are the equivalent of specifying all options in the configuration file.
 
+##### create_file.ps1
+
 ```PowerShell
 resource 'example:file' 'file1.txt' @{
     ensure = 'present'
