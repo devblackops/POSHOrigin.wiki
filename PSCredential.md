@@ -2,7 +2,7 @@ Resolves a credential object using a plain text username and password.
 
 **USE ONLY FOR TESTING!**
 
-PARAMETERS
+Parameters
 ----------
 
 | Name          | Type           | Required  | Description
@@ -10,7 +10,7 @@ PARAMETERS
 | Username      | string         | True      | Username for credential
 | Password      | string         | True      | Password for credential
 
-EXAMPLE
+Example
 -------
 
 ```PowerShell
