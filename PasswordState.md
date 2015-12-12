@@ -1,6 +1,6 @@
 Resolves a credential object using [ClickStudio's](http://www.clickstudios.com.au/) PasswordState vault.
 
-PARAMETERS
+Parameters
 ----------
 
 | Name          | Type           | Required  | Description
@@ -9,7 +9,7 @@ PARAMETERS
 | CredApiKey    | string         | True      | The API key that has at least READ access to the given PasswordId
 | PasswordId    | int            | True      | The ID of the PasswordState entry to resolve
 
-EXAMPLE
+Example
 -------
 
 ```PowerShell
