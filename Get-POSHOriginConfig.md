@@ -1,6 +1,6 @@
 Reads and processes a POSHOrigin configuration file and returns the result as one or more PowerShell custom objects containing the required options that when passed to a POSHOrigin DSC resource can provision the infrastructure the DSC resource represents.
 
-PARAMETERS
+Parameters
 ----------
 
 | Name          | Type           | Required  | Description
@@ -9,11 +9,11 @@ PARAMETERS
 | Recurse       | switch         | False     | Recursively process subfolders and files
 | Verbose       | switch         | False     | Enables verbose output
 
-ALIAS
+Aliases
 -----
 **gpoc**
 
-EXAMPLES
+Examples
 -------
 
 Read the configuration contained in **vm_config.ps1** into a variable.
