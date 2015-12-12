@@ -1,4 +1,4 @@
-Invoke POSHOriginConfig
+Compiles and invokes a POSHOrigin configuration. The custom object(s) passed into this function will be translated into DSC resource(s) and a DSC configuration will be compiled and executed.
 
 PARAMETERS
 ----------
