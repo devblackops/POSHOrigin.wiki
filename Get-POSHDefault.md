@@ -1,1 +1,1 @@
-Get POSHDefault
+Retrieves a POSHOrigin configuration snippet as a hashtable that will be merged with the calling configuration resource. Useful for re-using partial configuration options across resources.
