@@ -353,6 +353,7 @@ resource 'vsphere:vm' 'VM01' @{
 
 ```PowerShell
 resource 'vsphere:vm' 'VM01' @{
+    defaults = '.\defaults.psd1'
     description = 'Test VM 01'
     Provisioners = @(
         @{
@@ -366,6 +367,7 @@ resource 'vsphere:vm' 'VM01' @{
 }
 
 resource 'vsphere:vm' 'VM02' @{
+    defaults = '.\defaults.psd1'
     description = 'Test VM 02'
     Provisioners = @(
         @{
