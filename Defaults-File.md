@@ -17,3 +17,13 @@ resource 'example:file' 'file1.txt' @{
     defaults = '.\file_defaults.psd1'
 }
 ```
+
+The examples above are the equivalent of specified all options int he configuration file:
+
+```PowerShell
+resource 'example:file' 'file1.txt' @{
+    ensure = 'present'
+    path = 'c:\'
+    contents = 'this is some content'
+}
+```
