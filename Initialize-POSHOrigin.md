@@ -2,7 +2,7 @@
 * Configures the DSC Local Configuration Manager on the local host for **PUSH** mode.
 * Sets WSMan TrustedHosts to **'*'** in order to allow PowerShell remoting to a machine by IP address.
 
-PARAMETERS
+Parameters
 ----------
 
 | Name          | Type           | Required  | Description
@@ -12,11 +12,11 @@ PARAMETERS
 | ConfigsPath   | string         | False     | Path to folder that will hold the configuration snippets. Default value is **$env:USERPROFILE\\.poshorigin\\configs**
 | Verbose       | switch         | False     | Enables verbose output
 
-ALIAS
------
+Aliases
+-------
 \<none\>
 
-EXAMPLES
+Examples
 --------
 
 Initialize POSHOrigin with default values.
