@@ -22,6 +22,17 @@ PARAMETERS
 | Provisioners         | hashtable[] | False    | Array of provisioners to apply on VM after deployment [see provisioners]
 | Secrets              | hashtable[] | True     | Array of PS credentials needed for deployment [see Secrets]
 
+###Disks
+
+
+###Networks
+
+
+###Provisioners
+
+
+###Secrets
+
 EXAMPLE
 -------
 
