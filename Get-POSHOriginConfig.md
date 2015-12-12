@@ -18,7 +18,7 @@ Examples
 
 Read the configuration contained in **vm_config.ps1** into a variable.
 ```PowerShell
-$config = Get-POSHOriginConfig -Path .\vm_config.ps1 -Verbose
+$config = Get-POSHOriginConfig -Path '.\vm_config.ps1' -Verbose
 ```
 
 Read all the configurations in folder **MyConfigs** into a variable.
