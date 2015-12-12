@@ -4,6 +4,7 @@ Concepts
 * [[Quickstart]]
 * [[Setup / Initialization|Setup]]
 * [[Configuration File|]]
+* [[Defaults File|]]
 * [[Loading Configurations|]]
 * [[Testing Configurations|]]
 * [[Executing Configurations|]]
