@@ -213,10 +213,12 @@ secrets = @{
 }
 ```
 
-Full Example
--------
+Examples
+--------
 
+**All options specified in one file**
 ###### vm_config.ps1
+
 
 ```PowerShell
 resource 'vsphere:vm' 'VM01' @{
