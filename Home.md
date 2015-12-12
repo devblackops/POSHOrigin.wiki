@@ -25,7 +25,7 @@ Resolvers
 
 Command Reference
 -----------------
-* [[Get-POSHOriginConfiguration (alias: gpoc)|Get-POSHOriginConfiguration]]
+* [[Get-POSHOriginConfig (alias: gpoc)|Get-POSHOriginConfig]]
 * [[Get-POSHDefault (alias: gpd)|Get-POSHDefault]]
 * [[Initialize-POSHOrigin]]
-* [[Invoke-POSHOriginConfiguration (alias: ipo)|Invoke-POSHOriginConfiguration]]
+* [[Invoke-POSHOriginConfig (alias: ipo)|Invoke-POSHOriginConfig]]
