@@ -346,6 +346,15 @@ resource 'vsphere:vm' 'VM01' @{
             }
         }
     }
+    provisioners = @(
+        @{
+            name = 'DomainJoin'
+            options = @{
+               domain = 'mydomain.com'
+               oupath = 'ou=servers, dc=mydomain, dc=com'
+           }
+        }
+    )
 }
 ```
 
@@ -355,28 +364,10 @@ resource 'vsphere:vm' 'VM01' @{
 resource 'vsphere:vm' 'VM01' @{
     defaults = '.\defaults.psd1'
     description = 'Test VM 01'
-    Provisioners = @(
-        @{
-            name = 'DomainJoin'
-            options = @{
-               domain = 'mydomain.com'
-               oupath = 'ou=servers, dc=mydomain, dc=com'
-           }
-        }
-    )
 }
 
 resource 'vsphere:vm' 'VM02' @{
     defaults = '.\defaults.psd1'
     description = 'Test VM 02'
-    Provisioners = @(
-        @{
-            name = 'DomainJoin'
-            options = @{
-               domain = 'mydomain.com'
-               oupath = 'ou=servers, dc=mydomain, dc=com'
-           }
-        }
-    )
 }
 ```
