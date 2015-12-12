@@ -38,5 +38,6 @@ The **resource** function is really an alias for the function New-POSHOriginReso
 
 The resource function will evaluate the parameters given to it, merge default options if specified, resolve any secrets listed into PowerShell credentials, and return one or more PowerShell custom objects. When you run **Get-POSHOriginConfig** (or **gpoc**) against a configuration file or folder, the resultant collection of PowerShell custom objects will be returned back to you. This array of objects can then be converted into a DSC configuration by passing them to **Invoke-POSHOrigin** or (**ipo**)
 
-**Multiple resources in a file**
-
+```PowerShell
+$myConfigs = Get-POSHOriginConfig -Path .\myFolder.ps1 -Verbose
+```
