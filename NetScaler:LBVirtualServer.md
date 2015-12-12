@@ -1,6 +1,6 @@
 Provisions a Citrix NetScaler load balancer virtual server (VIP).
 
-PARAMETERS
+Parameters
 ----------
 
 | Name          | Type         | Required | Description
@@ -16,7 +16,7 @@ PARAMETERS
 | Comments      | string       | False    | Comments associated with VIP
 | State         | string       | False    | State of the VIP. **ENABLED**, **DISABLED**
 
-EXAMPLE
+Example
 -------
 
 ###### my_ns_resource.ps1
