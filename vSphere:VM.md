@@ -23,6 +23,17 @@ PARAMETERS
 | Secrets              | hashtable[] | True     | Array of PS credentials needed for deployment [[see Secrets](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#secrets)]
 
 ###Disks
+The disks parameter specifies an array of VM disk configurations for the VM resource. Parameters expected are below.
+
+| Name                  | Type        | Required | Description
+| :---------------------|:------------|:---------|:-----------|
+| Name        | string  | True   | Name of the virtual hard disk. (Hard disk 1, Hard disk 2, etc)
+| SizeGB      | int     | True   | Size in GB for the VMDK
+| Type        | string  | True   | Type of VM disk to provision. **'flat'** is the only supported option right now.
+| Format      | string  | True   | Storage format for the VMDK. Valid options are **'thick'**, **'thin'**, and **'thickeagerzero'**
+| VolumeName  | string  | True   | Volume name to give disk inside the guest OS. (**'C'**, **'D'**, etc)
+| VolumeLabel | string  | True   | Volume label to give disk inside the guest OS. (**'NOS'**, **'Databases'**, etc)
+| BlockSize   | int     | False  | Allocation unit size in **bytes** to format volume inside guest OS. Default value is **4096**
 
 
 ###Networks
