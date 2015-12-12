@@ -1,6 +1,6 @@
 Retrieves a POSHOrigin configuration snippet as a hashtable that will be merged with the calling configuration resource. Useful for re-using partial configuration options across resources. Configuration snippets are hashtables saved with a **.psd1** file extension.
 
-PARAMETERS
+Parameters
 ----------
 
 | Name          | Type           | Required  | Description
@@ -8,12 +8,12 @@ PARAMETERS
 | Configuration | string         | True      | Name of configuration snippet to retrieve. Do not include the file extension (.psd1)
 | Path          | string         | False     | Path to folder that holds the configuration snippets. Default value is retrieved from the **configs_path** parameter stored in **$env:USERPROFILE\.poshorigin\options.json**
 
-ALIAS
------
+Aliases
+-------
 **gpd**
 
-EXAMPLES
--------
+Examples
+--------
 
 Defines a vSphere:VM resource and retrieves the disk information from a configuration snippet named **standard_disks.psd1**.
 
