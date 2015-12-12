@@ -1,4 +1,4 @@
-The defaults file is where you can store common resource configuration data that will be shared across multiple configurations. When each **resource** block in your configuration is processed, if it specifies a defaults file, those defaults will be converted into a hashtable that will get merged with the hashtable of the **block**. If there are any duplicates between the defaults file and the resource block, the values form the resource block will be used.
+The defaults file is where you can store common resource configuration data that will be shared across multiple configurations. When each **resource** block in your configuration is processed, if it specifies a defaults file, those defaults will be converted into a hashtable that will get merged with the hashtable of the **resource**. If there are any duplicates between the defaults file and the resource block, the values from the resource block will be used.
 
 ##### file_defaults.psd1
 
@@ -18,7 +18,7 @@ resource 'example:file' 'file1.txt' @{
 }
 ```
 
-The examples above are the equivalent of specifying all options in the configuration file:
+The examples above are the equivalent of specifying all options in the configuration file.
 
 ```PowerShell
 resource 'example:file' 'file1.txt' @{
