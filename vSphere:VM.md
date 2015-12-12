@@ -167,6 +167,51 @@ Provisioners = @(
 
 
 ###Secrets
+Secrets are a hashtable of PowerShell credential objects that the DSC resource requires in order to provision the resource. The options you specify in your resource configuration dictate the required secrets you must list. How these secrets are resolved is specified in the resolver property. See [[Using Secrets]] for more information. The following secrets are available for the vSphere:VM DSC resource:
+
+| Name         | Type        | Required | Description
+| :------------|:------------|:---------|:-----------|
+| vCenter      | hashtable   | True     | Credential that has rights to connect to vCenter and provision VMs
+| Guest        | hashtable   | True     | Local administrator credential to VM that is being provisioned
+| IPAM         | hashtable   | False    | Credential that has rights to connect to InfoBlox IPAM and request avilable IPs
+| DomainJoin   | hashtable   | False    | Domain credential that has rights to join the VM to the specified Active Directory domain
+
+```PowerShell
+secrets = @{
+    guest = @{
+        resolver = 'pscredential'
+        options = @{
+            username = 'administrator'
+            password = 'K33p1t53cR3tK33p1t5@fE'
+        }
+    }
+    vCenter = @{
+        resolver = 'passwordstate'
+        options = @{
+           endpoint = 'https://passwordstate.mydomain.com/api'
+           credApiKey = '<your API key>'
+           passwordId = 1234
+        }
+    }
+    ipam = @{
+        resolver = 'pscredential'
+        options = @{
+            username = 'admin'
+            password = 'MXcg^chugoxBHP'
+            fqdn = 'ipam.mydomain.com'
+        }
+    }
+    domainJoin = @{
+        resolver = 'passwordstate'
+        options = @{
+           endpoint = 'https://passwordstate.mydomain.com/api'
+           credApiKey = '<your API key>'
+           passwordId = 42
+        }
+    }
+}
+```
+
 Full Example
 -------
 
