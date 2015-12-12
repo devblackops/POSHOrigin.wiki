@@ -266,5 +266,33 @@ resource 'vsphere:vm' 'VM01' @{
             }
         }
     }
+    Provisioners = @(
+        @{
+            name = 'DomainJoin'
+            options = @{
+               domain = 'mydomain.com'
+               oupath = 'ou=servers, dc=mydomain, dc=com'
+           }
+        }
+        @{
+            name = 'Chef'
+            options = @{
+                nodeName = 'vm01.mydomain.com'
+                url = 'https://chefsvr.mydomain.com/organizations/myorg'
+                source = '<URL to Chef MSI file>'
+                validatorKey = '<URL to organization validator .pem file>'
+                cert = '<URL to issuing CA .crt file>'
+                runList = @(
+                    @{ role = 'base::setup_base' }
+                    @{ recipe = 'myapp::default' }
+                )
+                environment = 'prod'
+                attributes = @{
+                    'myapp.prop1' = 42
+                    'myapp.prop2' = 'something'
+                }
+            }
+        }
+    )
 }
 ```
