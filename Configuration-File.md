@@ -40,4 +40,5 @@ The resource function will evaluate the parameters given to it, merge default op
 
 ```PowerShell
 $myConfigs = Get-POSHOriginConfig -Path .\myFolder.ps1 -Verbose
+$myConfigs | Invoke-POSHOrigin -Verbose
 ```
