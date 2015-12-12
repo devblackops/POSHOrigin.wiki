@@ -1,4 +1,4 @@
-Provisions a VMware vSphere VM from a VM template and optionally installs Chef on the VM after deployment. 
+Provisions a VMware vSphere VM from a VM template and optionally runs provisioners on the VM after deployment.
 
 PARAMETERS
 ----------
@@ -25,19 +25,25 @@ PARAMETERS
 ###Disks
 The disks parameter specifies an array of VM disk configurations for the VM resource. Parameters expected are below.
 
-| Name                  | Type        | Required | Description
-| :---------------------|:------------|:---------|:-----------|
-| Name        | string  | True   | Name of the virtual hard disk. (Hard disk 1, Hard disk 2, etc)
-| SizeGB      | int     | True   | Size in GB for the VMDK
-| Type        | string  | True   | Type of VM disk to provision. **'flat'** is the only supported option right now.
-| Format      | string  | True   | Storage format for the VMDK. Valid options are **'thick'**, **'thin'**, and **'thickeagerzero'**
-| VolumeName  | string  | True   | Volume name to give disk inside the guest OS. (**'C'**, **'D'**, etc)
-| VolumeLabel | string  | True   | Volume label to give disk inside the guest OS. (**'NOS'**, **'Databases'**, etc)
-| BlockSize   | int     | False  | Allocation unit size in **bytes** to format volume inside guest OS. Default value is **4096**
-
+| Name        | Type    | Required | Description
+| :-----------|:--------|:---------|:-----------|
+| Name        | string  | True     | Name of the virtual hard disk. (Hard disk 1, Hard disk 2, etc)
+| SizeGB      | int     | True     | Size in GB for the VMDK
+| Type        | string  | True     | Type of VM disk to provision. **'flat'** is the only supported option right now.
+| Format      | string  | True     | Storage format for the VMDK. Valid options are **'thick'**, **'thin'**, and **'thickeagerzero'**
+| VolumeName  | string  | True     | Volume name to give disk inside the guest OS. (**'C'**, **'D'**, etc)
+| VolumeLabel | string  | True     | Volume label to give disk inside the guest OS. (**'NOS'**, **'Databases'**, etc)
+| BlockSize   | int     | False    | Allocation unit size in **bytes** to format volume inside guest OS. Default value is **4096**
 
 ###Networks
-
+| Name           | Type     | Required | Description
+| :--------------|:---------|:---------|:-----------|
+| PortGroup      | string   | True     | Name of the virtual hard disk. (Hard disk 1, Hard disk 2, etc)
+| IPAssignment   | string   | True     | IP assignment method. Valid values are **'Static'**, **'DHCP'**, and **'IPNextAvailable'**
+| IPAddress      | string   | False    | IP address for NIC. **ONLY VALID WHEN 'IPAssignment' is set to 'Static'**
+| SubnetMask     | string   | False    | Subnet mask for NIC. **ONLY VALID WHEN 'IPAssignment' is set to 'Static'**
+| DefaultGateway | string   | False    | Default gateway for NIC. **ONLY VALID WHEN 'IPAssignment' is set to 'Static'**
+| DNSServers     | string[] | False     | Array of DNS servers to apply on NIC. **NOT VALID WHEN 'IPAssignment' is set to 'DHCP'**
 
 ###Provisioners
 
