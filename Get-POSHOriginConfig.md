@@ -7,7 +7,7 @@ PARAMETERS
 | :------------ |:---------------|:----------|:-----------|
 | Path          | string[]       | True      | The relative or absolute path(s) of the configuration files or folders to be processed
 | Recurse       | switch         | False     | Recursively process subfolders and files
-| Verbose       | switch         | False     | Enable verbose output
+| Verbose       | switch         | False     | Enables verbose output
 
 ALIAS
 -----
