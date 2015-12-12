@@ -1,4 +1,13 @@
+Resolves a credential object using [ClickStudio's](http://www.clickstudios.com.au/) PasswordState vault.
 
+PARAMETERS
+----------
+
+| Name          | Type           | Required  | Description
+| :------------ |:---------------|:----------|:-----------|
+| Endpoint      | string         | True      | API endpoint for PasswordState vault
+| CredApiKey    | string         | True      | The API key that has at least READ access to the given PasswordId
+| PasswordId    | int            | True      | The ID of the PasswordState entry to resolve
 
 EXAMPLE
 -------
