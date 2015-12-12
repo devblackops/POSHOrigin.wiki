@@ -1,6 +1,6 @@
 Provisions a Citrix NetScaler load balancer server entry.
 
-PARAMETERS
+Parameters
 ----------
 
 | Name            | Type         | Required | Description
@@ -14,7 +14,7 @@ PARAMETERS
 | TrafficDomainId | int          | False    | Traffic domain for entry
 | State           | string       | False    | State of the entry. **ENABLED**, **DISABLED**
 
-EXAMPLE
+Example
 -------
 
 ###### my_ns_resource.ps1
