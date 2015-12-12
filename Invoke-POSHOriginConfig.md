@@ -1,6 +1,6 @@
 Compiles and invokes a POSHOrigin configuration. The custom object(s) passed into this function will be translated into DSC resource(s) and a DSC configuration will be compiled and executed.
 
-PARAMETERS
+Parameters
 ----------
 
 | Name          | Type           | Required  | Description
@@ -11,11 +11,11 @@ PARAMETERS
 | Verbose       | switch         | False     | Enables verbose output
 | WhatIf        | switch         | False     | When **ProvisioningServer** is set to **localhost** (the default), this will internally run **Test-DscConfiguration** against the MOF file that is compiled instead of **Start-DscConfiguration**. The effect is that the POSHOrigin DSC resources are only **tested** for compliance. **NO RESOURCES WILL BE CREATED, DELETED, OR MODIFIED**
 
-ALIAS
------
+Aliases
+-------
 **ipo**
 
-EXAMPLES
+Examples
 --------
 
 Compiles and **invokes** a POSHOrigin configuration. Infrastructure resources defined in **$myConfig** will be tested for compliance and as necessary **created, deleted, or modified**.
