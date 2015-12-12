@@ -15,6 +15,9 @@ Resource Types
 * [[ADDNS:A]]
 * [[ADDNS:CNAME]]
 * [[vSphere:VM]]
+
+...[[Provisioners]]
+
 * [[NetScaler:LBServer]]
 * [[NetScaler:LBVirtualServer]]
 
