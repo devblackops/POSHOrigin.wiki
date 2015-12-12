@@ -17,10 +17,10 @@ PARAMETERS
 | Cluster              | string      | True     | Name of cluster to deploy VM into
 | InitialDatastore     | string      | True     | Name of datastore or datastore cluster to deploy VM in
 | PowerOnAfterCreation | bool        | False    | Indicates if VM should be powered on after creation. Default is **True**
-| Disks                | hashtable[] | False    | Array of disks to provision on VM [see Disks]
-| Networks             | hashtable[] | True     | Array of NICs to apply to VM [see Networks]
-| Provisioners         | hashtable[] | False    | Array of provisioners to apply on VM after deployment [see provisioners]
-| Secrets              | hashtable[] | True     | Array of PS credentials needed for deployment [see Secrets]
+| Disks                | hashtable[] | False    | Array of disks to provision on VM [[see Disks](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#disks)]
+| Networks             | hashtable[] | True     | Array of NICs to apply to VM [[see Networks](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#networks)]
+| Provisioners         | hashtable[] | False    | Array of provisioners to apply on VM after deployment [[see provisioners](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#provisioners)]
+| Secrets              | hashtable[] | True     | Array of PS credentials needed for deployment [[see Secrets](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#secrets)]
 
 ###Disks
 
