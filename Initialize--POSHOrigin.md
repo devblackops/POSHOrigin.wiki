@@ -24,3 +24,9 @@ Initialize POSHOrigin with default values.
 ```PowerShell
 Initialize-POSHOrigin -Verbose
 ```
+
+Initialize POSHOrigin by setting the repository path to **c:\\poshorigin\\** and the configuration snippets path to **c:\\myconfigs\\**. 
+
+```PowerShell
+Initialize-POSHOrigin -Repository 'c:\poshorigin' -ConfigsPath 'c:\myconfigs' -Verbose
+```
