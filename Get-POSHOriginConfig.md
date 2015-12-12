@@ -9,6 +9,10 @@ PARAMETERS
 | Recurse       | switch         | False     | Recursively process subfolders and files
 | Verbose       | switch         | False     | Enable verbose output
 
+ALIAS
+-----
+**gpoc**
+
 EXAMPLES
 -------
 
