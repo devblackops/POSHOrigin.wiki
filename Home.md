@@ -7,6 +7,7 @@ Concepts
 * [[Testing Configurations|]]
 * [[Executing Configurations|]]
 * [[Sharing Configurations|]]
+* [[Using Secrets|]]
 * [[Using Resolvers|]]
 
 Resource Types
