@@ -6,6 +6,8 @@ Quickstart
 
 2. Create a configuration
 
+   We're going to create a simple configuration using the example DSC resources included in the POSHOrigin module. These resources (**example:folder** and **example:file**) create or delete files and folders. I know what you're thinking, "Big deal, I can do that with DSC already." In your head, just replace file or folder with **virtual machine** or **DNS record** and you'll get the idea.
+
 3. Load a configuration
 
 4. Test a configuration
