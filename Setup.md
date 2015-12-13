@@ -41,7 +41,7 @@ The following simple steps are required in order to start using POSHOrigin.
 
    Initializing POSHOrigin will do the following:
 
-   * Initializes the POSHOrigin configuration repository that will hold default values for cmdlet parameters. By default this will be **$env:UserProfile\.poshorigin**.
+   * Initializes the POSHOrigin configuration repository that will hold default values for cmdlet parameters. By default this will be **$env:UserProfile\\.poshorigin**.
    * Configures the DSC Local Configuration Manager on the local host for **PUSH** mode.
    * Sets WSMan TrustedHosts to **'*'** in order to allow PowerShell remoting to a machine by IP address.
 
