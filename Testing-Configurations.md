@@ -7,5 +7,6 @@ See [[Invoke-POSHOriginConfig|Invoke POSHOriginConfig]] for more information.
 ##Example
 
 ```PowerShell
+$config = Get-POSHOriginConfig -Path '.\vm_config.ps1' -Verbose
 Invoke-POSHOriginConfig -ConfigData $myConfig -Verbose -WhatIf
 ```
