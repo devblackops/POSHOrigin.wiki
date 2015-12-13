@@ -1,1 +1,3 @@
-Using Secrets
+Secrets are any sensitive data such as usernames and passwords that your resources require in order to test their state. The admin credential needed to connect to vSphere, the local administrator credential for the guest OS of a VM, or an Active Directory credential with rights to manage DNS records are all examples of secrets that will be needed in your configuration. You list secrets needed by your infrastructure resource alongside the rest of the configuration. The secrets parameter of the configuration is a hashtable where each named property will be resolved into a PowerShell credential object that the DSC resource will then reference.
+
+##Example Secrets
