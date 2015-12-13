@@ -20,7 +20,7 @@ The following simple steps are required in order to start using POSHOrigin.
 
 2. **Download POSHOrigin**
 
-   Run the following commands to download the module from GitHub and extract it to your modules folder. Make sure you run PowerShell as **Administrator** so it can extract the module to **${env:ProgramFiles}\WindowsPowershell\Modules**
+   Run the following commands to download the module from GitHub and extract it to your modules folder. Make sure you run PowerShell as **Administrator** so it can extract the module to **${env:ProgramFiles}\WindowsPowershell\Modules**.
 
    ```PowerShell
    Invoke-WebRequest -Uri 'https://github.com/devblackops/POSHOrigin/archive/master.zip' -OutFile "$env:UserProfile\Downloads\POSHOrigin-master.zip"
@@ -30,6 +30,7 @@ The following simple steps are required in order to start using POSHOrigin.
    ```
 
 3. **Verify the module**
+
    Verify that the module is correctly installed by running the following:
 
    ```PowerShell
@@ -37,3 +38,13 @@ The following simple steps are required in order to start using POSHOrigin.
    ```
 
 4. **Initialize POSHOrigin**
+
+   Initializing POSHOrigin will do the following:
+
+   * Initializes the POSHOrigin configuration repository that will hold default values for cmdlet parameters. By default this will be **$env:UserProfile\.poshorigin**.
+   * Configures the DSC Local Configuration Manager on the local host for **PUSH** mode.
+   * Sets WSMan TrustedHosts to **'*'** in order to allow PowerShell remoting to a machine by IP address.
+
+   ```PowerShell
+   Initialize-POSHOrigin -Verbose
+   ```
