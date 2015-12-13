@@ -10,6 +10,16 @@ Quickstart
 
    The real power comes when you create custom DSC resources to provision **REAL** infrastructure resources.
 
+   Create the file called **example.ps1** under **$env:userprofile\\.poshorigin\configs\** with the following contents:
+
+   ```PowerShell
+   resource 'example:folder' 'folder01' @{
+       description = 'this is an example folder'
+       ensure = 'present'
+       path = 'c:\'
+   }
+   ```
+
 3. Load a configuration
 
 4. Test a configuration
