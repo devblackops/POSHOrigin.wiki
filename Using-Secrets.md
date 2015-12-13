@@ -1,3 +1,39 @@
-Secrets are any sensitive data such as usernames and passwords that your resources require in order to test their state. The admin credential needed to connect to vSphere, the local administrator credential for the guest OS of a VM, or an Active Directory credential with rights to manage DNS records are all examples of secrets that will be needed in your configuration. You list secrets needed by your infrastructure resource alongside the rest of the configuration. The secrets parameter of the configuration is a hashtable where each named property will be resolved into a PowerShell credential object that the DSC resource will then reference.
+Secrets are any sensitive data such as usernames and passwords that your resources require in order to test their state. The admin credential needed to connect to vSphere, the local administrator credential for the guest OS of a VM, or an Active Directory credential with rights to manage DNS records are all examples of secrets that will be needed in your configuration. You list secrets needed by your infrastructure resource alongside the rest of the configuration. The options you specify in your resource configuration dictate the required secrets you must list. How these secrets are resolved is specified in the resolver property of the secret. Each resource will have one or more **named** secrets that it will require. You must name the secrets in your configuration file according to the requirements of the resource you a creating.
 
 ##Example Secrets
+
+Secrets required by the **vSphere:VM** resource are **vCenter** and **Guest**.
+
+```PowerShell
+secrets = @{
+    guest = @{
+        resolver = 'pscredential'
+        options = @{
+            username = 'administrator'
+            password = 'K33p1t53cR3tK33p1t5@fE'
+        }
+    }
+    vCenter = @{
+        resolver = 'passwordstate'
+        options = @{
+           endpoint = 'https://passwordstate.mydomain.com/api'
+           credApiKey = '<your API key>'
+           passwordId = 1234
+        }
+    }
+}
+```
+
+Secrets required by the **NetScaler:VM** resource are: **AdminUser**
+
+```PowerShell
+secrets = @{
+    adminUser = @{
+        resolver = 'pscredential'
+        options = @{
+            username = 'admin'
+            password = '<your password>'
+        }
+    }
+}
+```
