@@ -20,6 +20,17 @@ The following simple steps are required in order to start using POSHOrigin.
 
 2. **Download POSHOrigin**
 
+   Run the following commands to download the module from GitHub and extract it to your modules folder. Make sure you run PowerShell as **Administrator** so it can extract the module to **${env:ProgramFiles}\WindowsPowershell\Modules**
+
+   ```PowerShell
+   Invoke-WebRequest -Uri 'https://github.com/devblackops/POSHOrigin/archive/master.zip' -OutFile "$env:UserProfile\Downloads\POSHOrigin-master.zip"
+   UnBlock-File -Path "$env:UserProfile\Downloads\POSHOrigin-master.zip"
+   Expand-Archive -Path "$env:UserProfile\Downloads\POSHOrigin-master.zip" -DestinationPath "$env:ProgramFiles\WindowsPowershell\Modules" -Force
+   Move-Item -Path "$env:ProgramFiles\WindowsPowershell\Modules\POSHOrigin-master" -Destination "$env:ProgramFiles\WindowsPowershell\Modules\POSHOrigin"
+
+
+   ```
+
 3. **Verify the module**
 
 4. **Initialize POSHOrigin**
