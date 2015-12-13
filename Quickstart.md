@@ -22,7 +22,7 @@ Quickstart
 
 3. Load a configuration
 
-   Now lets read in this configuration by running the following command:
+   Now lets read in this configuration by running the following commands:
 
    ```PowerShell
    cd $env:userprofile\.poshorigin\configs
