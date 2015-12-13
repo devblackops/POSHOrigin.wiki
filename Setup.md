@@ -27,10 +27,13 @@ The following simple steps are required in order to start using POSHOrigin.
    UnBlock-File -Path "$env:UserProfile\Downloads\POSHOrigin-master.zip"
    Expand-Archive -Path "$env:UserProfile\Downloads\POSHOrigin-master.zip" -DestinationPath "$env:ProgramFiles\WindowsPowershell\Modules" -Force
    Move-Item -Path "$env:ProgramFiles\WindowsPowershell\Modules\POSHOrigin-master" -Destination "$env:ProgramFiles\WindowsPowershell\Modules\POSHOrigin"
-
-
    ```
 
 3. **Verify the module**
+   Verify that the module is correctly installed by running the following:
+
+   ```PowerShell
+   Get-Module -Name POSHOrigin -ListAvailable
+   ```
 
 4. **Initialize POSHOrigin**
