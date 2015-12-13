@@ -1,4 +1,4 @@
-Quickstart
+The steps below will get you up and running with POSHOrigin.
 
 1. Setup
 
