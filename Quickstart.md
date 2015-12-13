@@ -8,7 +8,7 @@ The steps below will get you up and running with POSHOrigin.
 
    We're going to create a simple configuration using the example DSC resources included in the POSHOrigin module. These resources (**example:folder** and **example:file**) create or delete files and folders. I know what you're thinking, "Big deal, I can do that with DSC already." In your head, just replace file or folder with **virtual machine** or **DNS record** and you'll get the idea. 
 
-   The real power comes when you use custom DSC resources to provision **REAL** infrastructure resources.
+   The real power comes when you use custom DSC resources to provision **REAL** infrastructure.
 
    Create the file called **example.ps1** under **$env:userprofile\\.poshorigin\configs\** with the following contents:
 
