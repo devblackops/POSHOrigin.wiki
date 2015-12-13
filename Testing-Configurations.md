@@ -4,9 +4,13 @@ You can test your infrastructure for compliance against your configuration by ca
 
 See [[Invoke-POSHOriginConfig|Invoke POSHOriginConfig]] for more information.
 
-##Example
+##Examples
 
 ```PowerShell
 $myConfig = Get-POSHOriginConfig -Path '.\vm_config.ps1' -Verbose
 Invoke-POSHOriginConfig -ConfigData $myConfig -Verbose -WhatIf
+```
+
+```PowerShell
+Get-POSHOriginConfig -Path '.\vm_config.ps1' -Verbose | Invoke-POSHOriginConfig -Verbose -WhatIf
 ```
