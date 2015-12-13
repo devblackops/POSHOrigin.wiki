@@ -22,6 +22,13 @@ Quickstart
 
 3. Load a configuration
 
+   Now lets read in this configuration by running the following command:
+
+   ```PowerShell
+   cd $env:userprofile\.poshorigin\configs
+   $config = Get-POSHOriginConfig -Path '.\example.ps1' -Verbose
+   ```
+
 4. Test a configuration
 
 5. Execute a configuration
