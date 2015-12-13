@@ -29,10 +29,12 @@ Quickstart
    $config = Get-POSHOriginConfig -Path '.\example.ps1' -Verbose
    ```
 
-4. Test a configuration
+4. Exploring the configuration
 
-5. Execute a configuration
+5. Test a configuration
 
-6. Use a defaults file
+6. Execute a configuration
+
+7. Use a defaults file
 
 7. Use a configuration snippet
