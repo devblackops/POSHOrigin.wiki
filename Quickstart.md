@@ -1,21 +1,17 @@
 Quickstart
 
-1. Download Windows Management Framework 5 Production Preview
+1. Setup
 
-2. Download POSHOrigin
+   Run through the setup / initialization of POSHOrigin by following this [[guide|setup]].
 
-3. Verify the module
+2. Create a configuration
 
-4. Initialize POSHOrigin
+3. Load a configuration
 
-5. Create a configuration
+4. Test a configuration
 
-6. Load a configuration
+5. Execute a configuration
 
-7. Test a configuration
+6. Use a defaults file
 
-8. Execute a configuration
-
-9. Use a defaults file
-
-10. Use a configuration snippet
+7. Use a configuration snippet
