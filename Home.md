@@ -1,7 +1,7 @@
 Concepts
 --------
-* [[What is POSHOrigin?|POSHOrigin]]
 * [[Quickstart]]
+* [[What is POSHOrigin?|POSHOrigin]]
 * [[Setup / Initialization|Setup]]
 * [[Configuration File|]]
 * [[Defaults File|]]
