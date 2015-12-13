@@ -1,1 +1,11 @@
-Testing Configurations
+You can test your infrastructure for compliance against your configuration by calling the [[Invoke-POSHOriginConfig|Invoke POSHOriginConfig]] function with the **-WhatIf** switch. Internally, POSHOrigin will execute the **Test-DscConfiguration** DSC cmdlet against the MOF file that is compiled. 
+
+**NO RESOURCES WILL BE CREATED, DELETED, OR MODIFIED** when using the **-WhatIf** switch.
+
+See [[Invoke-POSHOriginConfig|Invoke POSHOriginConfig]] for more information.
+
+##Example
+
+```PowerShell
+Invoke-POSHOriginConfig -ConfigData $myConfig -Verbose -WhatIf
+```
