@@ -1,1 +1,1 @@
-Sharing Configurations
+Some resource definitions inside your configuration file may have a large number of options associated with them and you may find yourself repeating common configuration options across your resources. For this reason, configuration snippets can be created that will be **merged** with your resource configuration when [[Get-POSHOriginConfig|Get POSHOriginConfig]] is executed.
