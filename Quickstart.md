@@ -35,7 +35,7 @@ The steps below will get you up and running with POSHOrigin.
 
 5. **Test a configuration**
 
-   Now let's test that are "infrastructure" (really just a folder in this case) is compliance with our configuration.
+   Now let's test that are "infrastructure" (really just a folder in this case) is compliant with our configuration.
 
    ```PowerShell
    $config | Invoke-POSHOriginConfig -Verbose -WhatIf
