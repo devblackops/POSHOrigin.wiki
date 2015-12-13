@@ -14,3 +14,7 @@ Invoke-POSHOriginConfig -ConfigData $myConfig -Verbose -WhatIf
 ```PowerShell
 Get-POSHOriginConfig -Path '.\vm_config.ps1' -Verbose | Invoke-POSHOriginConfig -Verbose -WhatIf
 ```
+
+```PowerShell
+gpoc . -Verbose | ipo -Verbose -WhatIf
+```
