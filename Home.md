@@ -31,4 +31,4 @@ Command Reference
 * [[Get-POSHOriginConfig (alias: gpoc)|Get-POSHOriginConfig]]
 * [[Get-POSHDefault (alias: gpd)|Get-POSHDefault]]
 * [[Initialize-POSHOrigin]]
-* [[Invoke-POSHOriginConfig (alias: ipo)|Invoke-POSHOriginConfig]]
+* [[Invoke-POSHOriginConfig (alias: ipo)|Invoke-POSHOrigin]]
