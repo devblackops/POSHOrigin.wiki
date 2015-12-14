@@ -103,3 +103,12 @@ The steps below will get you up and running with POSHOrigin.
       'yetanotherproperty'
    )
    ```
+
+   Now edit your **example.ps1** file to look like the following:
+
+   ```PowerShell
+   resource 'example:folder' 'folder01' @{
+       defaults = '.\folder_defaults.psd1'
+       options = Get-POSHDefault 'folder_options'
+   }
+   ```
