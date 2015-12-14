@@ -52,4 +52,38 @@ The steps below will get you up and running with POSHOrigin.
 
 7. **Use a defaults file**
 
+   Create a new file called **folder_defaults.psd1** in **$env:userprofile\\.poshorigin\configs\** with the following contents:
+
+   ```PowerShell
+   @{
+       description = 'this is an example folder'
+       ensure = 'absent'
+       path = 'c:\'
+   }
+
+   ```
+
+   Now modify **example.ps1** to look like the following:
+
+   ```PowerShell
+   resource 'example:folder' 'folder01' @{
+       defaults = '.\folder_defaults.psd1'
+   }
+   ```
+
+   Notice the following line in **folder_defaults.psd1**. We're telling the **example:folder** DSC resource that the folder should **NOT** exist.
+
+   ```PowerShell
+   ensure = 'absent'
+   ```
+
+   Now read and execute the configuration again:
+
+   ```PowerShell
+   $config = Get-POSHOriginConfig -Path '.\example.ps1' -Verbose
+   $config | Invoke-POSHOriginConfig -Verbose
+   ```
+   
+   Notice that the folder was deleted. Imagine that instead of working with a folder or file, we were actually deleting a VM or load balancer resource.
+
 7. **Use a configuration snippet**
