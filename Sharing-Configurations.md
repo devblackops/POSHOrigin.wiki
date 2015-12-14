@@ -36,7 +36,7 @@ resource 'vsphere:vm' 'VM01' @{
     ensure = 'present'
     description = 'Test VM'
     ###
-    # Other options omitted from brevity
+    # Other options omitted for brevity
     ###
     disks = Get-POSHOriginDefault 'standard_disks'
 }
