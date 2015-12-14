@@ -60,7 +60,6 @@ The steps below will get you up and running with POSHOrigin.
        ensure = 'absent'
        path = 'c:\'
    }
-
    ```
 
    Now modify **example.ps1** to look like the following:
@@ -102,6 +101,16 @@ The steps below will get you up and running with POSHOrigin.
       'someotherproperty'
       'yetanotherproperty'
    )
+   ```
+
+   Modify your **folder_default.psd1** file to ensure the folder is **present** again.
+
+   ```PowerShell
+   @{
+       description = 'this is an example folder'
+       ensure = 'present'
+       path = 'c:\'
+   }
    ```
 
    Now edit your **example.ps1** file to look like the following:
