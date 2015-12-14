@@ -87,3 +87,9 @@ The steps below will get you up and running with POSHOrigin.
    Notice that the folder was deleted. Imagine that instead of working with a folder or file, we were actually deleting a VM or load balancer resource.
 
 7. **Use a configuration snippet**
+
+   Create a new folder called **common** inside your POSHOrigin repository:
+
+   ```PowerShell
+   New-Item -Type Directory -Path "$env:UserProfile\.poshorigin\configs\common"
+   ```
