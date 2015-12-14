@@ -13,7 +13,7 @@ The defaults file is where you can store common resource configuration data that
 ######files.ps1
 
 ```PowerShell
-resource 'example:file' 'file1.txt' @{
+resource 'example:poshfile' 'file1.txt' @{
     defaults = '.\file_defaults.psd1'
 }
 ```
@@ -23,7 +23,7 @@ The examples above are the equivalent of specifying all options in the configura
 ######create_file.ps1
 
 ```PowerShell
-resource 'example:file' 'file1.txt' @{
+resource 'example:poshfile' 'file1.txt' @{
     ensure = 'present'
     path = 'c:\'
     contents = 'this is some content'
