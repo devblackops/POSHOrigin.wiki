@@ -121,3 +121,14 @@ The steps below will get you up and running with POSHOrigin.
        options = Get-POSHDefault 'folder_options'
    }
    ```
+
+   Read and execute the configuration again:
+
+   ```PowerShell
+   $config = Get-POSHOriginConfig -Path '.\example.ps1' -Verbose
+   $config | Invoke-POSHOriginConfig -Verbose
+   ```
+
+   Notice that the folder is created again.
+
+   What did the options we added to the **example:folder** resource do? Well, nothing :) The example:folder resource doesn't know what to do with and **options** parameter so it just ignores it.
