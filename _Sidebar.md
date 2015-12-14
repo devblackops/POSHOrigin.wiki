@@ -32,5 +32,5 @@ Command Reference
 
 * [[Get-POSHOriginConfig]]
 * [[Get-POSHDefault]]
-* [[Invoke-POSHOriginConfig]]
+* [[Invoke-POSHOrigin]]
 * [[Initialize-POSHOrigin]]
