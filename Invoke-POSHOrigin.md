@@ -21,17 +21,17 @@ Examples
 Compiles and **invokes** a POSHOrigin configuration. Infrastructure resources defined in **$myConfig** will be tested for compliance and as necessary **created, deleted, or modified**.
 
 ```PowerShell
-Invoke-POSHOriginConfig -ConfigData $myConfig -Verbose
+Invoke-POSHOrigin -ConfigData $myConfig -Verbose
 ```
 
 Compiles and **tests** a POSHOrigin configuration. This will only test the DSC resources for compliance. **NO RESOURCES WILL BE CREATED, DELETED, OR MODIFIED**
 
 ```PowerShell
-Invoke-POSHOriginConfig -ConfigData $myConfig -Verbose -WhatIf
+Invoke-POSHOrigin -ConfigData $myConfig -Verbose -WhatIf
 ```
 
 Make it so Number One.
 
 ```PowerShell
-Invoke-POSHOriginConfig -ConfigData $myConfig -Verbose -MakeItSo
+Invoke-POSHOrigin -ConfigData $myConfig -Verbose -MakeItSo
 ```
