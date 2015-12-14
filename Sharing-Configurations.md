@@ -38,7 +38,7 @@ resource 'vsphere:vm' 'VM01' @{
     ###
     # Other options omitted for brevity
     ###
-    disks = Get-POSHOriginDefault 'standard_disks'
+    disks = Get-POSHDefault 'standard_disks'
 }
 ```
 
