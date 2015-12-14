@@ -93,3 +93,13 @@ The steps below will get you up and running with POSHOrigin.
    ```PowerShell
    New-Item -Type Directory -Path "$env:UserProfile\.poshorigin\configs\common"
    ```
+
+   Create a file called **folder_options.psd1** inside the **common** directory we just created with the following contents:
+
+   ```PowerShell
+   @(
+      'someproperty'
+      'someotherproperty'
+      'yetanotherproperty'
+   )
+   ```
