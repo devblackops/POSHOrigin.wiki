@@ -133,4 +133,6 @@ The steps below will get you up and running with POSHOrigin.
 
    What did the options we added to the **example:folder** resource do? Well, nothing :) The example:folder resource doesn't know what to do with an **options** parameter so it just ignores it. But if the resource you're working on has a parameter that accepts a hashtable or array, Using configuration snippets is a good way to standardize your configurations and helps with sharing your desired configuration across resources.
 
+---
+
 That's it for the quickstart. Happy provisioning!
