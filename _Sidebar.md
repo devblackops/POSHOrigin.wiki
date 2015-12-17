@@ -15,6 +15,8 @@ Concepts
 
 Resource Types
 --------------
+* [[POSHOrigin:POSHFile]]
+* [[POSHOrigin:POSHFolder]]
 * [[ADDNS:A]]
 * [[ADDNS:CNAME]]
 * [[vSphere:VM]]
