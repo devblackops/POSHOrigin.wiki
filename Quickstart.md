@@ -6,14 +6,14 @@ The steps below will get you up and running with POSHOrigin.
 
 2. **Create a configuration**
 
-   We're going to create a simple configuration using the example DSC resources included in the POSHOrigin module. These resources (**example:poshfolder** and **example:poshfile**) create or delete files and folders. I know what you're thinking, "Big deal, I can do that with DSC already." In your head, just replace poshfolder or poshfile with **virtual machine** or **DNS record** and you'll get the idea. 
+   We're going to create a simple configuration using the example DSC resources included in the POSHOrigin module. These resources (**poshorigin:poshfolder** and **poshorigin:poshfile**) create or delete files and folders. I know what you're thinking, "Big deal, I can do that with DSC already." In your head, just replace poshfolder or poshfile with **virtual machine** or **DNS record** and you'll get the idea. 
 
    The real power comes when you use custom DSC resources to provision **REAL** infrastructure.
 
    Create the file called **example.ps1** under **$env:userprofile\\.poshorigin\configs\** with the following contents:
 
    ```PowerShell
-   resource 'example:poshfolder' 'folder01' @{
+   resource 'poshorigin:poshfolder' 'folder01' @{
        description = 'this is an example folder'
        ensure = 'present'
        path = 'c:\'
@@ -48,7 +48,7 @@ The steps below will get you up and running with POSHOrigin.
    ```PowerShell
    $config | Invoke-POSHOrigin -Verbose
    ```
-   We should see that POSHOrigin compiled a DSC configuration and applied it to our machine. The POSHOrigin example resource **'example:poshfolder'** was executed and created a folder called **'c:\folder01'**.
+   We should see that POSHOrigin compiled a DSC configuration and applied it to our machine. The POSHOrigin example resource **'poshorigin:poshfolder'** was executed and created a folder called **'c:\folder01'**.
 
 7. **Use a defaults file**
 
@@ -65,7 +65,7 @@ The steps below will get you up and running with POSHOrigin.
    Now modify **example.ps1** to look like the following:
 
    ```PowerShell
-   resource 'example:poshfolder' 'folder01' @{
+   resource 'poshorigin:poshfolder' 'folder01' @{
        defaults = '.\folder_defaults.psd1'
    }
    ```
@@ -116,7 +116,7 @@ The steps below will get you up and running with POSHOrigin.
    Now edit your **example.ps1** file to look like the following:
 
    ```PowerShell
-   resource 'example:poshfolder' 'folder01' @{
+   resource 'poshorigin:poshfolder' 'folder01' @{
        defaults = '.\folder_defaults.psd1'
        options = Get-POSHDefault 'folder_options'
    }
@@ -131,7 +131,7 @@ The steps below will get you up and running with POSHOrigin.
 
    Notice that the folder is created again.
 
-   What did the options we added to the **example:poshfolder** resource do? Well, nothing :) The example:poshfolder resource doesn't know what to do with an **options** parameter so it just ignores it. But if the resource you're working on has a parameter that accepts a hashtable or array, Using configuration snippets is a good way to standardize your configurations and helps with sharing your desired configuration across resources.
+   What did the options we added to the **poshorigin:poshfolder** resource do? Well, nothing :) The poshorigin:poshfolder resource doesn't know what to do with an **options** parameter so it just ignores it. But if the resource you're working on has a parameter that accepts a hashtable or array, Using configuration snippets is a good way to standardize your configurations and helps with sharing your desired configuration across resources.
 
 ---
 
