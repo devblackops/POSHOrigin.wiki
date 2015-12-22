@@ -33,6 +33,7 @@ Command Reference
 -----------------
 
 * [[Get-POSHOriginConfig]]
+* [[Get-POSHOriginSecret]]
 * [[Get-POSHDefault]]
 * [[Invoke-POSHOrigin]]
 * [[Initialize-POSHOrigin]]
