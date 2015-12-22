@@ -22,8 +22,8 @@ resource 'vsphere:virtualmachine' 'VM01' @{
     # Other options omitted for brevity
     ###
     vcenterCredentials = Get-POSHOriginSecret 'pscredential' @{
-        username = 'columbia\da-bolin'
-        password = 'C00rdin8tor'
+        username = 'svcvcenter'
+        password = 'password123!'
     }
 }
 ```
