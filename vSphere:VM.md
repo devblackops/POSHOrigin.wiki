@@ -252,23 +252,15 @@ resource 'vsphere:vm' 'VM01' @{
             blockSize = 4096
         }
     )
-    secrets = @{            
-        vCenter = @{
-            resolver = 'pscredential'
-            options = @{
-                username = '<your vcenter username>'
-                password = '<your password here>'
-            }
-        }
-        guest = @{
-            resolver = 'pscredential'
-            options = @{
-                username = 'administrator'
-                password = '<your password here>'
-            }
-        }
+    vCenterCredentials = Get-POSHOriginSecret 'pscredential' @{
+        username = '<your vcenter username>'
+        password = '<your password here>'
     }
-    Provisioners = @(
+    guestCredentials = Get-POSHOriginSecret 'pscredential' @{
+        username = 'administrator'
+        password = '<your password here>'
+    }
+    provisioners = @(
         @{
             name = 'DomainJoin'
             options = @{
@@ -331,14 +323,14 @@ resource 'vsphere:vm' 'VM01' @{
         }
     )
     secrets = @{            
-        vCenter = @{
+        vCenterCredentials = @{
             resolver = 'pscredential'
             options = @{
                 username = '<your vcenter username>'
                 password = '<your password here>'
             }
         }
-        guest = @{
+        guestCredentials = @{
             resolver = 'pscredential'
             options = @{
                 username = 'administrator'
