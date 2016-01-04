@@ -14,7 +14,7 @@ Example
 -------
 
 ```PowerShell
-resource 'vsphere:vm' 'VM01' @{
+resource 'POSHOrigin_vSphere:VM' 'VM01' @{
     ensure = 'present'
     description = 'Test VM'
     ###
