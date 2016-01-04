@@ -3,25 +3,28 @@ Provisions a VMware vSphere VM from a VM template and optionally runs provisione
 Parameters
 ----------
 
-| Name                 | Type        | Required | Description
-| :--------------------|:------------|:---------|:-----------|
-| Name                 | string      | True     | Name of VM to create
-| Ensure               | string      | False    | Denotes if resource should exist or not exist.
-| Defaults             | string      | False    | Path to .psd1 file containing options for this resource. These options will be merged with the options specified directly in the resource.
-| vCenter              | string      | True     | FQDN of the vCenter to connect to
-| VMTemplate           | string      | True     | Name of VM template to deploy from
-| CustomizationSpec    | string      | True     | Name of customization specification to apply to VM
-| TotalvCPU            | int         | True     | Total number of vCPUs
-| CoresPerSocket       | int         | True     | Number of Cores per virtual socket
-| vRAM                 | int         | True     | Total vRAM in GB
-| Datacenter           | string      | True     | Name of virtual datacenter for VM
-| Cluster              | string      | True     | Name of cluster to deploy VM into
-| InitialDatastore     | string      | True     | Name of datastore or datastore cluster to deploy VM in
-| PowerOnAfterCreation | bool        | False    | Indicates if VM should be powered on after creation. Default is **True**
-| Disks                | hashtable[] | False    | Array of disks to provision on VM [[see Disks](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#disks)]
-| Networks             | hashtable[] | True     | Array of NICs to apply to VM [[see Networks](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#networks)]
-| Provisioners         | hashtable[] | False    | Array of provisioners to apply on VM after deployment [[see provisioners](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#provisioners)]
-| Secrets              | hashtable[] | True     | Array of PS credentials needed for deployment [[see Secrets](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#secrets)]
+| Name                  | Type         | Required | Description
+| :---------------------|:-------------|:---------|:-----------|
+| Name                  | string       | True     | Name of VM to create
+| Ensure                | string       | False    | Denotes if resource should exist or not exist.
+| Defaults              | string       | False    | Path to .psd1 file containing options for this resource. These options will be merged with the options specified directly in the resource.
+| vCenter               | string       | True     | FQDN of the vCenter to connect to
+| vCenterCredentials    | pscredential | True     | Credential that has rights to connect to vCenter and provision VMs
+| VMTemplate            | string       | True     | Name of VM template to deploy from
+| CustomizationSpec     | string       | True     | Name of customization specification to apply to VM
+| TotalvCPU             | int          | True     | Total number of vCPUs
+| CoresPerSocket        | int          | True     | Number of Cores per virtual socket
+| vRAM                  | int          | True     | Total vRAM in GB
+| Datacenter            | string       | True     | Name of virtual datacenter for VM
+| Cluster               | string       | True     | Name of cluster to deploy VM into
+| InitialDatastore      | string       | True     | Name of datastore or datastore cluster to deploy VM in
+| PowerOnAfterCreation  | bool         | False    | Indicates if VM should be powered on after creation. Default is **True**
+| Disks                 | hashtable[]  | False    | Array of disks to provision on VM [[see Disks](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#disks)]
+| Networks              | hashtable[]  | True     | Array of NICs to apply to VM [[see Networks](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#networks)]
+| Provisioners          | hashtable[]  | False    | Array of provisioners to apply on VM after deployment [[see provisioners](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#provisioners)]
+| GuestCredentials      | pscredential | True     | Local administrator credential to VM that is being provisioned
+| IPAMCredentials       | pscredential | False    | Credential that has rights to connect to InfoBlox IPAM and request available IPs
+| DomainJoinCredentials | pscredential | False    | Domain credential that has rights to join the VM to the specified Active Directory domain
 
 ###Disks
 The disks parameter specifies an array of VM disk configurations for the VM resource. Parameters expected are below. Each disk configuration will result in one hard disk being added to the VM.
@@ -174,7 +177,7 @@ Secrets are a hashtable of PowerShell credential objects that the DSC resource r
 | :------------|:------------|:---------|:-----------|
 | vCenter      | hashtable   | True     | Credential that has rights to connect to vCenter and provision VMs
 | Guest        | hashtable   | True     | Local administrator credential to VM that is being provisioned
-| IPAM         | hashtable   | False    | Credential that has rights to connect to InfoBlox IPAM and request avilable IPs
+| IPAM         | hashtable   | False    | Credential that has rights to connect to InfoBlox IPAM and request available IPs
 | DomainJoin   | hashtable   | False    | Domain credential that has rights to join the VM to the specified Active Directory domain
 
 ```PowerShell
