@@ -1,4 +1,4 @@
-You can exectute your POSHOrigin configuration by calling the [[Invoke-POSHOrigin|Invoke POSHOrigin]] function. Internally, POSHOrigin will execute the **Start-DscConfiguration** DSC cmdlet against the MOF file that is compiled. 
+You can execute your POSHOrigin configuration by calling the [[Invoke-POSHOrigin|Invoke POSHOrigin]] function. Internally, POSHOrigin will execute the **Start-DscConfiguration** DSC cmdlet against the MOF file that is compiled. 
 
 **RESOURCES WILL BE CREATED, DELETED, OR MODIFIED**. You should run Invoke-POSHOrigin with the **-WhatIf** prior to this in order to get an idea of changes will occur.
 
