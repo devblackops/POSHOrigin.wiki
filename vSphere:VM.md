@@ -171,25 +171,25 @@ Provisioners = @(
 
 
 ###Secrets
-Secrets are a hashtable of PowerShell credential objects that the DSC resource requires in order to provision the resource. The options you specify in your resource configuration dictate the required secrets you must list. How these secrets are resolved is specified in the resolver property. See [[Using Secrets]] for more information. The following secrets are available for the vSphere:VM DSC resource:
+Secrets is an **optional** hashtable you can use to define the credentials objects that the DSC resource requires in order to provision the resource. The options you specify in your resource configuration dictate the required secrets you must list. How these secrets are resolved is specified in the resolver property. See [[Using Secrets]] for more information. The following secrets are available for the vSphere:VM DSC resource:
 
-| Name         | Type        | Required | Description
-| :------------|:------------|:---------|:-----------|
-| vCenter      | hashtable   | True     | Credential that has rights to connect to vCenter and provision VMs
-| Guest        | hashtable   | True     | Local administrator credential to VM that is being provisioned
-| IPAM         | hashtable   | False    | Credential that has rights to connect to InfoBlox IPAM and request available IPs
-| DomainJoin   | hashtable   | False    | Domain credential that has rights to join the VM to the specified Active Directory domain
+| Name                  | Type        | Required | Description
+| :---------------------|:------------|:---------|:-----------|
+| vCenterCredentials    | hashtable   | True     | Credential that has rights to connect to vCenter and provision VMs
+| GuestCredentials      | hashtable   | True     | Local administrator credential to VM that is being provisioned
+| IPAMCredentials       | hashtable   | False    | Credential that has rights to connect to InfoBlox IPAM and request available IPs
+| DomainJoinCredentials | hashtable   | False    | Domain credential that has rights to join the VM to the specified Active Directory domain
 
 ```PowerShell
 secrets = @{
-    guest = @{
+    guestCredentials = @{
         resolver = 'pscredential'
         options = @{
             username = 'administrator'
             password = 'K33p1t53cR3tK33p1t5@fE'
         }
     }
-    vCenter = @{
+    vCenterCredentials = @{
         resolver = 'passwordstate'
         options = @{
            endpoint = 'https://passwordstate.mydomain.com/api'
@@ -197,7 +197,7 @@ secrets = @{
            passwordId = 1234
         }
     }
-    ipam = @{
+    ipamCredentials = @{
         resolver = 'pscredential'
         options = @{
             username = 'admin'
@@ -205,7 +205,7 @@ secrets = @{
             fqdn = 'ipam.mydomain.com'
         }
     }
-    domainJoin = @{
+    domainJoinCredentials = @{
         resolver = 'passwordstate'
         options = @{
            endpoint = 'https://passwordstate.mydomain.com/api'
