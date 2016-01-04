@@ -16,7 +16,7 @@ Examples
 --------
 
 ```PowerShell
-resource 'vsphere:virtualmachine' 'VM01' @{
+resource 'POSHOrigin_vSphere:VM' 'VM01' @{
     defaults = '.\defaults.psd1'
     ###
     # Other options omitted for brevity
