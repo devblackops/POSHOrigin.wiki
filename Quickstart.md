@@ -70,7 +70,7 @@ The steps below will get you up and running with POSHOrigin.
    }
    ```
 
-   Notice the following line in **folder_defaults.psd1**. We're telling the **example:folder** DSC resource that the folder should **NOT** exist.
+   Notice the following line in **folder_defaults.psd1**. We're telling the **poshorigin:poshfolder** DSC resource that the folder should **NOT** exist.
 
    ```PowerShell
    ensure = 'absent'
