@@ -8,7 +8,7 @@ Parameters
 | Name            | string       | True     | Name of server to create
 | Ensure          | string       | False    | Denotes if resource should exist or not exist.
 | NetScalerFQDN   | string       | False    | FQDN of the NetScaler to create the resource on
-| Credential      | pscredential | False    | Credential to authenticate with the NetScaler with. **AdminUser** object in the **secrets** section.
+| Credential      | pscredential | False    | Credential to authenticate with the NetScaler with.
 | IPAddress       | string       | False    | IP address of the server entry
 | Comments        | string       | False    | Comments associated with entry
 | TrafficDomainId | int          | False    | Traffic domain for entry
