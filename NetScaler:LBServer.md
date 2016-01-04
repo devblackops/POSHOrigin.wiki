@@ -24,14 +24,9 @@ resource 'NetScaler:LBServer' 'VM01' @{
     description = 'this is a comment'
     ipAddress = '192.168.100.200'
     netScalerFQDN = '<NetScaler FQDN>'
-    secrets = @{
-        adminUser = @{
-            resolver = 'pscredential'
-            options = @{
-                username = 'admin'
-                password = '<your password>'
-            }
-        }
+    credential = Get-POSHOriginSecret 'pscredential' @{
+        username = 'admin'
+        password = '<your password>'
     }
 }
 ```
