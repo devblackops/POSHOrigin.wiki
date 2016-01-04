@@ -25,22 +25,14 @@ resource 'vsphere:vm' 'VM01' @{
     ###
     # Other options omitted for brevity
     ###
-    secrets = @{            
-        vCenter = @{
-            resolver = 'passwordstate'
-            options = @{
-                endpoint = 'https://passwordstate.local/api'
-                credApiKey = '<your API key>'
-                passwordId = 1234
-            }
-        }
-        guest = @{
-            resolver = 'pscredential'
-            options = @{
-                username = 'administrator'
-                password = '<your password>'
-            }
-        }
+    vCenterCredentials = Get-POSHOriginSecret 'passwordstate' @{
+        endpoint = 'https://passwordstate.local/api'
+        credApiKey = '<your API key>'
+        passwordId = 1234
+    }
+    guestCredentials = Get-POSHOriginSecret 'pscredential' @{
+        username = 'administrator'
+        password = '<your password>'
     }
 }
 ```
