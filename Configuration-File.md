@@ -5,7 +5,7 @@ You define your resources in the configuration file by adding a **resource** blo
 ###### my_folder.ps1
 
 ```PowerShell
-resource 'example:poshfolder' 'folder01' @{
+resource 'POSHOrigin:POSHolder' 'folder01' @{
     description = 'this is an example folder'
     ensure = 'present'
     path = 'c:\'
@@ -17,13 +17,13 @@ Defining multiple resources in the same file is supported as well.
 ###### create_folders.ps1
 
 ```PowerShell
-resource 'example:poshfolder' 'folder01' @{
+resource 'POSHOrigin:POSHolder' 'folder01' @{
     description = 'this is an example folder'
     ensure = 'present'
     path = 'c:\'
 }
 
-resource 'example:poshfolder' 'folder02' @{
+resource 'POSHOrigin:POSHolder' 'folder02' @{
     description = 'this is another example folder'
     ensure = 'present'
     path = 'c:\'
@@ -32,7 +32,7 @@ resource 'example:poshfolder' 'folder02' @{
 
 The **resource** function is really an alias for the function New-POSHOriginResource that has **three** required parameters:
 
-| resource          | 'example:poshfolder'           | 'folder01'       | @{...}
+| resource          | 'POSHOrigin:POSHolder'           | 'folder01'       | @{...}
 | :-----------------|:---------------------------|:-----------------|:-----------|
 | Function          | Type of resource to create | Name of resource | Hashtable of options for resource
 
