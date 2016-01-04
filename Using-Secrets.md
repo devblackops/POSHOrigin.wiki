@@ -30,6 +30,25 @@ Defining credentials for the **POSHOrigin_vSphere:VM** resource.
 }
 ```
 
+The above is equivalent to using [[Get-POSHOriginSecret]] in the configuration file like so.
+
+```PowerShell
+resource 'vsphere:vm' 'VM01' @{
+    ###
+    # Other options omitted for brevity
+    ###
+    vcenterCredentials = Get-POSHOriginSecret 'passwordstate' @{
+        endpoint = 'https://passwordstate.mydomain.com/api'
+        credApiKey = '<your API key>'
+        passwordId = 1234
+    }
+    GuestCredentials= Get-POSHOriginSecret 'pscredential' @{
+        username = 'administrator'
+        password = 'K33p1t53cR3tK33p1t5@fE'
+    }
+}
+```
+
 Defining credentials for the **POSHOrigin_NetScaler:LBServer** resource.
 
 ###### ns_defaults.psd1
