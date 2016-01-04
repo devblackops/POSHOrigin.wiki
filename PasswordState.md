@@ -13,22 +13,16 @@ Example
 -------
 
 ```PowerShell
-resource 'vsphere:vm' 'VM01' @{
+resource 'POSHOrigin_vSphere:VM' 'VM01' @{
     ensure = 'present'
     description = 'Test VM'
     ###
     # Other options omitted for brevity
     ###
-    secrets = @{            
-        vCenter = @{
-            resolver = 'passwordstate'
-            options = @{
-                endpoint = 'https://passwordstate.local/api'
-                credApiKey = '<your API key>'
-                passwordId = 1234
-            }
-        }
-        ...
+    vCenterCredentials = Get-POSHOriginSecret 'passwordstate' @{
+        endpoint = 'https://passwordstate.local/api'
+        credApiKey = '<your API key>'
+        passwordId = 1234
     }
 }
 ```
