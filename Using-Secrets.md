@@ -33,7 +33,7 @@ Defining credentials for the **POSHOrigin_vSphere:VM** resource.
 The above is equivalent to using [[Get-POSHOriginSecret]] in the configuration file like so.
 
 ```PowerShell
-resource 'vsphere:vm' 'VM01' @{
+resource 'POSHOrigin_vSphere:VM' 'VM01' @{
     ###
     # Other options omitted for brevity
     ###
