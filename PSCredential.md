@@ -20,15 +20,9 @@ resource 'POSHOrigin_vSphere:VM' 'VM01' @{
     ###
     # Other options omitted for brevity
     ###
-    secrets = @{            
-        guest = @{
-            resolver = 'pscredential'
-            options = @{
-                username = 'administrator'
-                password = 'K33p1t53cR3tK33p1t5@fE'
-            }
-        }
-        ...
+    guestCredentials = Get-POSHOriginSecret 'pscredential' @{
+        username = 'administrator'
+        password = 'K33p1t53cR3tK33p1t5@fE'
     }
 }
 ```
