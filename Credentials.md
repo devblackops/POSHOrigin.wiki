@@ -1,1 +1,3 @@
-cc
+Credentials are any sensitive data such as usernames and passwords that your resources require in order to test and manage their state. The admin credential needed to connect to vSphere, the local administrator credential for the guest OS of a VM, or an Active Directory credential with rights to manage DNS records are all examples of credentials that a DSC resource may require.
+
+You list the information needed to resolve credentials required by your infrastructure resource alongside the rest of the configuration. The credentials will be resolved using a [[resolver|Using-Resolvers]] that you specify. Credentials defined inline inside the configuration file are resolved using [[Get-POSHOriginSecret]]. Credentials defined inside a [[defaults file|Defaults-File]] will be listed under a [[secrets|Using-Secrets]] hashtable.
