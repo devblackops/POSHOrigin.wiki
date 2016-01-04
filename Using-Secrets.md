@@ -1,40 +1,48 @@
-##What is a Secret?
+##What are Secrets?
 
-Secrets are any sensitive data such as usernames and passwords that your resources require in order to test their state. The admin credential needed to connect to vSphere, the local administrator credential for the guest OS of a VM, or an Active Directory credential with rights to manage DNS records are all examples of secrets that will be needed in your configuration. You list secrets needed by your infrastructure resource alongside the rest of the configuration. The options you specify in your resource configuration dictate the required secrets you must list. How these secrets are resolved is specified in the [[resolver|Using Resolvers]] property of the secret. Each resource will have one or more **named** secrets that it will require. You must name the secrets in your configuration file according to the requirements of the resource you a creating. When you run [[Get-POSHOriginConfig|Get POSHOriginConfig]] against your configuration file, these secrets are resolved into PowerShell credential objects which are then passed to DSC when it compiles the configuration.
+In a POSHOrigin configuration file, you normally define credentials needed by the DSC resource inline with the rest of the resource options and use [Get-POSHOriginSecret] to resolve the credential. When using a defaults file (.psd1) however, you can not run scripts or cmdlets. To get around this problem, you define a 'Secrets' hashtable in your defaults file (or your configuration file) and list all the needed information to resolve your credentials using the [resolvers]. Internally, POSHOrigin will inspect the **Secrets** entry, resolve the credentials and add them to your configuration object.
 
 ##Example Secrets
 
-Secrets required by the **vSphere:VM** resource are **vCenter** and **Guest**.
+Defining credentials for the **POSHOrigin_vSphere:VM** resource.
+
+###### vm_defaults.psd1
 
 ```PowerShell
-secrets = @{
-    guestCredentials = @{
-        resolver = 'pscredential'
-        options = @{
-            username = 'administrator'
-            password = 'K33p1t53cR3tK33p1t5@fE'
+@{
+    secrets = @{
+        vCenterCredentials = @{
+            resolver = 'passwordstate'
+            options = @{
+               endpoint = 'https://passwordstate.mydomain.com/api'
+               credApiKey = '<your API key>'
+               passwordId = 1234
+            }
         }
-    }
-    vCenterCredentials = @{
-        resolver = 'passwordstate'
-        options = @{
-           endpoint = 'https://passwordstate.mydomain.com/api'
-           credApiKey = '<your API key>'
-           passwordId = 1234
+        guestCredentials = @{
+            resolver = 'pscredential'
+            options = @{
+                username = 'administrator'
+                password = 'K33p1t53cR3tK33p1t5@fE'
+            }
         }
-    }
+    }  
 }
 ```
 
-Secrets required by the **NetScaler:VM** resource are: **credential**
+Defining credentials for the **POSHOrigin_NetScaler:LBServer** resource.
+
+###### ns_defaults.psd1
 
 ```PowerShell
-secrets = @{
-    credential = @{
-        resolver = 'pscredential'
-        options = @{
-            username = 'admin'
-            password = '<your password>'
+@{
+    secrets = @{
+        credential = @{
+            resolver = 'pscredential'
+            options = @{
+                username = 'admin'
+                password = '<your password>'
+            }
         }
     }
 }
