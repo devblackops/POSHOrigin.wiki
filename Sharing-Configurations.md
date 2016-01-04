@@ -32,7 +32,7 @@ Defines a vSphere:VM resource and retrieves the disk information from a configur
 
 ###### my_vm_config.ps1
 ```PowerShell
-resource 'vsphere:vm' 'VM01' @{
+resource 'POSHOrigin_vSphere:VM' 'VM01' @{
     ensure = 'present'
     description = 'Test VM'
     ###
