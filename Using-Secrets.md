@@ -8,14 +8,14 @@ Secrets required by the **vSphere:VM** resource are **vCenter** and **Guest**.
 
 ```PowerShell
 secrets = @{
-    guest = @{
+    guestCredentials = @{
         resolver = 'pscredential'
         options = @{
             username = 'administrator'
             password = 'K33p1t53cR3tK33p1t5@fE'
         }
     }
-    vCenter = @{
+    vCenterCredentials = @{
         resolver = 'passwordstate'
         options = @{
            endpoint = 'https://passwordstate.mydomain.com/api'
@@ -26,11 +26,11 @@ secrets = @{
 }
 ```
 
-Secrets required by the **NetScaler:VM** resource are: **AdminUser**
+Secrets required by the **NetScaler:VM** resource are: **credential**
 
 ```PowerShell
 secrets = @{
-    adminUser = @{
+    credential = @{
         resolver = 'pscredential'
         options = @{
             username = 'admin'
