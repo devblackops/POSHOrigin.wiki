@@ -29,14 +29,9 @@ resource 'NetScaler:LBVirtualServer' 'VM01_VIP' @{
     serviceType = 'HTTP'
     lbMethod = 'ROUNDROBIN'
     netScalerFQDN = '<NetScaler FQDN>'
-    secrets = @{
-        adminUser = @{
-            resolver = 'pscredential'
-            options = @{
-                username = 'admin'
-                password = '<your password>'
-            }
-        }
+    credential = Get-POSHOriginSecret 'pscredential' @{
+        username = 'admin'
+        password = '<your password>'
     }
 }
 ```
