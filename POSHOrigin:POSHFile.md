@@ -14,6 +14,7 @@ Parameters
 
 ```PowerShell
 resource 'POSHOrigin:POSHFile' 'file01' @{
+    name = 'file01.txt'
     ensure = 'Present'
     path = 'c:\'
     contents = 'this is some content'
