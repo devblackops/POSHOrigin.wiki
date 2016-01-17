@@ -1,5 +1,9 @@
 Provisions a Citrix NetScaler load balancer virtual server (VIP).
 
+### Important
+> These **NetScaler** resource types are not native resources in POSHOrigin but provided by the [POSHOrigin_NetScaler](https://github.com/devblackops/POSHOrigin_NetScaler) DSC module
+> and must be installed in the provisioning system's $env:psmodulepath.
+
 Parameters
 ----------
 
