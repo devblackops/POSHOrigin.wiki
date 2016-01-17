@@ -1,5 +1,10 @@
 Provisions a Citrix NetScaler load balancer server entry.
 
+### Important
+> The **NetScaler:LBServer** resource type is not a native resource in POSHOrigin but provided by the [POSHOrigin_NetScaler](https://github.com/devblackops/POSHOrigin_NetScaler) DSC module
+> and must be installed in the provisioning system's $env:psmodulepath.
+
+
 Parameters
 ----------
 
