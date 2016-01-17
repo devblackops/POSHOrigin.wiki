@@ -1,5 +1,9 @@
 Provisions a VMware vSphere VM from a VM template and optionally runs provisioners on the VM after deployment.
 
+### Important
+> The **vSphere:VM** resource type is not a native resource in POSHOrigin but provided by the [POSHOrigin_vSphere](https://github.com/devblackops/POSHOrigin_vSphere) DSC module
+> and must be installed in the provisioning system's $env:psmodulepath.
+
 Parameters
 ----------
 
