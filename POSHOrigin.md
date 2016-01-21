@@ -11,7 +11,7 @@ When POSHOrigin processes your configuration files, it converts that desired sta
 
 ##Infrastructure Resources you can manage with POSHOrigin
 
-Here are a few use cases for POSHOrigin. Any infrastructure resource that have an API available could be exposed as a custom POSHOrigin DSC resource. Using this framework, you can model your entire infrastructure as code.
+Here are a few use cases for POSHOrigin. Any infrastructure resource that have an API available could be exposed as a custom POSHOrigin DSC [[resource]]. Using this framework, you can model your entire infrastructure as code.
 
 * Make sure that the virtual machine **VM01** exists on vSphere server **vsphere01.mydomain.com** and has **2** vCPU and **4GB** of vRAM.
 * Make sure that the Citrix NetScaler **netscaler01.mydomain.com** has a VIP setup with IP address **192.168.100.200** and that it is using **roundrobin** as it's load balancing method.
