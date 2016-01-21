@@ -16,6 +16,7 @@ Concepts
 
 Resource Types
 --------------
+* [[What are resources?|Resources]]
 * [[ADDNS:A]]
 * [[ADDNS:CNAME]]
 * [[NetScaler:LBServer]]
