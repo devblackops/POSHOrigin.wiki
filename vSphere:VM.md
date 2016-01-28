@@ -154,20 +154,23 @@ Provisioners = @(
     @{
        name = 'Chef'
        options = @{
-           nodeName = 'vm01.mydomain.com'
-           url = 'https://chefsvr.mydomain.com/organizations/myorg'
-           source = '<URL to Chef MSI file>'
-           validatorKey = '<URL to organization validator .pem file>'
-           cert = '<URL to issuing CA .crt file>'
-           runList = @(
-              @{ role = 'base::setup_base' }
-              @{ recipe = 'myapp::default' }
-           )
-           environment = 'prod'
-           attributes = @{
-              'myapp.prop1' = 42
-              'myapp.prop2' = 'something'
-           }
+          nodeName = 'vm01.mydomain.com'
+          url = 'https://chefsvr.mydomain.com/organizations/myorg'
+          source = '<URL to Chef MSI file>'
+          validatorKey = '<URL to organization validator .pem file>'
+          cert = '<URL to issuing CA .crt file>'
+          runList = @(
+             @{ role = 'base::setup_base' }
+             @{ recipe = 'myapp::default' }
+          )
+          environment = 'prod'
+          attributes = @{
+             myapp = @{
+                prop1 = 42
+                prop2 = 'something string'
+                prop3 = @('item1', 'item2')
+             }
+          }
        }
     }
 )
