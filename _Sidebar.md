@@ -10,6 +10,7 @@ Concepts
 * [[Testing Configurations|]]
 * [[Executing Configurations|]]
 * [[Sharing Configurations|]]
+* [[Modules]]
 * [[Credentials|]]
 * [[Using Secrets|]]
 * [[Using Resolvers|]]
