@@ -37,7 +37,7 @@ resource 'POSHOrigin_vSphere:VM' 'VM01' @{
     ###
     guestCredentials = Get-POSHOriginSecret 'ProtectedData' @{
         path = '.\mycred.xml'
-        password= 'K33p1T53cr3TK33p1T5@F3'
+        password = 'K33p1T53cr3TK33p1T5@F3'
     }
 }
 ```
