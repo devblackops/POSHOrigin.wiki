@@ -10,7 +10,7 @@ Currently, POSHOrigin supports the following resolvers:
   Resolves a credential object using [ClickStudio's](http://www.clickstudios.com.au) PasswordState vault.
 - **ProtectedData**
 
-  Resolves a credential object using the [ProtectedData](https://github.com/dlwyatt/ProtectedData) PowerShell module. **IN DEVELOPMENT**
+  Resolves a credential object using the [ProtectedData](https://github.com/dlwyatt/ProtectedData) PowerShell module.
 - **PSCredential**
 
   Resolves a credential object using a plain text username and password. **USE ONLY FOR TESTING!**
