@@ -36,7 +36,7 @@ Parameters
 | IPAMCredentials       | pscredential | False    | InfoBlox credentials with rights to allocate IPs
 | DomainJoinCredentials | pscredential | False    | Active Directory credentials with rights to join machines to the domain
 
-#### <a name="deploymentlocations"></a>Some heading Deployment location options
+#### <a name="deploymentlocations"></a>Deployment location options
 The options below are valid DSC properties for VM deployment location. 
 > **ONLY ONE MAY BE USED PER VM CONFIGURATION**. 
 Using more than one option will produce a runtime error.
