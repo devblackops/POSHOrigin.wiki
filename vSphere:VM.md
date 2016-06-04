@@ -36,6 +36,30 @@ Parameters
 | IPAMCredentials       | pscredential | False    | InfoBlox credentials with rights to allocate IPs
 | DomainJoinCredentials | pscredential | False    | Active Directory credentials with rights to join machines to the domain
 
+###Tags
+The tags parameter specified an array of tags to apply to the VM. Parameters expected are below.
+
+A couple of points:
+
+1. The tag categories must already be defined in vCenter. The DSC resource **WILL NOT** create them. This is because the vCenter admin can setup category properties such as multiplicity and scope that they probably don't want the DSC resource to be messing with them.
+2. The DSC resource **WILL** create the tags provided the category already exists.
+3. The DSC resource will remove the tag associations from the VM when they are not in the DSC configuration but the tags themselves **WILL NOT** be removed because the tags may be assigned to other objects in vCenter.
+
+| Name         | Type    | Required | Description
+| :-----------|:--------|:---------|:-----------|
+| Category    | string  | True     | The tag category
+| Name        | string  | True     | The name of the tag
+
+
+```powershell
+tags = @(
+    @{ category = 'Application'; Name = 'My Awesome App' }
+    @{ category = 'Environment'; Name = 'Prod' }
+    @{ category = 'BU'; Name = 'Engineering' }
+    @{ category = 'BU'; Name = 'Sales' }
+)
+```
+
 ###Disks
 The disks parameter specifies an array of VM disk configurations for the VM resource. Parameters expected are below. Each disk configuration will result in one hard disk being added to the VM.
 
