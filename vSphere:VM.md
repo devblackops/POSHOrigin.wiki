@@ -7,28 +7,34 @@ Provisions a VMware vSphere VM from a VM template and optionally runs provisione
 Parameters
 ----------
 
-| Name                  | Type         | Required | Description
+ Name                  | Type         | Required | Description
 | :---------------------|:-------------|:---------|:-----------|
 | Name                  | string       | True     | Name of VM to create
 | Ensure                | string       | False    | Denotes if resource should exist or not exist.
-| Defaults              | string       | False    | Path to .psd1 file containing options for this resource. These options will be merged with the options specified directly in the resource.
 | vCenter               | string       | True     | FQDN of the vCenter to connect to
-| vCenterCredentials    | pscredential | True     | Credential that has rights to connect to vCenter and provision VMs
 | VMTemplate            | string       | True     | Name of VM template to deploy from
 | CustomizationSpec     | string       | True     | Name of customization specification to apply to VM
 | TotalvCPU             | int          | True     | Total number of vCPUs
 | CoresPerSocket        | int          | True     | Number of Cores per virtual socket
 | vRAM                  | int          | True     | Total vRAM in GB
 | Datacenter            | string       | True     | Name of virtual datacenter for VM
-| Cluster               | string       | True     | Name of cluster to deploy VM into
+| Cluster               | string       | False     | Name of cluster to deploy VM into. *[see Deployment locations](#deploymentlocations)*
+| ResourcePool          | string       | False    | Name of the resource pool to deploy VM into. *[see Deployment locations](#deploymentlocations)*
+| VMHost                | string       | False    | Name of the VM host to deploy the VM onto. *[see Deployment locations](#deploymentlocations)*
+| vApp                  | string       | False    | Name of the vApp to deploy the VM into. *[see Deployment locations](#deploymentlocations)*
+| VMFolder              | string       | False    | Path of VM folder to place VM in
+| Tags                  | string       | False    | JSON string representing an array of hashes for tag categories and tag names
+| UpdateTools           | bool         | False    | Indicates if VM tools should be updated / installed on the VM
 | InitialDatastore      | string       | True     | Name of datastore or datastore cluster to deploy VM in
 | PowerOnAfterCreation  | bool         | False    | Indicates if VM should be powered on after creation. Default is **True**
-| Disks                 | hashtable[]  | False    | Array of disks to provision on VM [[see Disks](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#disks)]
-| Networks              | hashtable[]  | True     | Array of NICs to apply to VM [[see Networks](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#networks)]
-| Provisioners          | hashtable[]  | False    | Array of provisioners to apply on VM after deployment [[see provisioners](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#provisioners)]
-| GuestCredentials      | pscredential | True     | Local administrator credential to VM that is being provisioned
-| IPAMCredentials       | pscredential | False    | Credential that has rights to connect to InfoBlox IPAM and request available IPs
-| DomainJoinCredentials | pscredential | False    | Domain credential that has rights to join the VM to the specified Active Directory domain
+| IPAMFqdn              | string       | False    | InfoBlox FQDN to allocate IP from
+| Disks                 | string       | False    | JSON string of disks to provision on VM [[see Disks](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#disks)]
+| Networks              | string       | True     | JSON string of NICs to apply to VM [[see Networks](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#networks)]
+| Provisioners          | string       | False    | JSON string of provisioners to apply on VM after deployment [[see provisioners](https://github.com/devblackops/POSHOrigin/wiki/vSphere:VM#provisioners)]
+| vCenterCredentials    | pscredential | True     | vCenter credential with rights to manage VMs
+| GuestCredentials      | pscredential | False    | Guest credentials for VM
+| IPAMCredentials       | pscredential | False    | InfoBlox credentials with rights to allocate IPs
+| DomainJoinCredentials | pscredential | False    | Active Directory credentials with rights to join machines to the domain
 
 ###Disks
 The disks parameter specifies an array of VM disk configurations for the VM resource. Parameters expected are below. Each disk configuration will result in one hard disk being added to the VM.
